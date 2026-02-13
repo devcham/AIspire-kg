@@ -1,0 +1,29 @@
+[project]
+name = "voice-companion"
+version = "0.1.0"
+description = "Companion built for mental patients"
+requires-python = ">=3.10"
+dependencies = [
+    "pipecat-ai[daily,deepgram,elevenlabs,cartesia,google,local-smart-turn-v3,openai,runner,silero,webrtc]>=0.0.101",
+    "pipecatcloud",
+    # Redis for conversation memory
+    "redis[hiredis]>=5.0.0",
+    # Neo4j for patient knowledge graph
+    "neo4j>=5.14.0",
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "Pillow>=10.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.404,<2",
+    "ruff>=0.12.11,<1",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["I"]
